@@ -6,7 +6,7 @@ A small MLOps lab assignment that trains a classifier and evaluates it on flower
 
 ## Run the experiment
 
-From the repository root, use Python 3 in a virtual environment.
+From the repository root, use Python 3.12 in a virtual environment.
 
 ```bash
 python -m venv .venv
@@ -26,4 +26,4 @@ In Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.p
 | Fit | A decision tree learns from the training rows. |
 | Evaluate | The script prints the fraction of correctly classified test rows as `Accuracy`. |
 
-The split seed fixes which rows are held out. The classifier itself has no fixed seed, so tied splits can lead to different trees.
+The split and classifier share a seed. Stratification holds out ten examples per species. Run `python app.py --seed 42 --report run42.json` to write a new report with accuracy, macro F1, class order, the confusion matrix and feature importance. Choose a fresh filename for each run. Results on one split do not establish generalization across datasets.
